@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#202026" />
+      <stop offset="100%" stop-color="#0d0d10" />
+    </linearGradient>
+    <linearGradient id="pixGrad" x1="33" y1="22" x2="42" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+  <!-- Dark obsidian squircle -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGrad)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5" />
+
+  <!-- Outer L-shaped link/viewfinder bracket -->
+  <path d="M16 26.5V41.5C16 45.09 18.91 48 22.5 48H37.5" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Primary photo frame / link loop -->
+  <rect x="24.5" y="15.5" width="24" height="24" rx="6.5" stroke="#FFFFFF" stroke-width="4.4" />
+
+  <!-- Captured high-res pixel accent -->
+  <rect x="33" y="24" width="7" height="7" rx="2.2" fill="url(#pixGrad)" />
+</svg>
