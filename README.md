@@ -33,6 +33,17 @@ npm start
 npm run dev
 ```
 
+## Docker / 云端部署
+
+项目内置了包含 Chromium 渲染引擎的 `Dockerfile`，可直接用于 VPS、Zeabur、Railway、Render 等平台一键部署：
+
+```bash
+docker build -t shop-image-collector .
+docker run -d -p 3456:3456 --env-file .env shop-image-collector
+```
+
+在云平台部署时，直接在后台环境变量中配置 `EBAY_CLIENT_ID`、`EBAY_CLIENT_SECRET`、`ETSY_API_KEY`、`ETSY_SHARED_SECRET` 即可（无需上传 `.env` 文件）。
+
 ## 可选配置
 
 复制 `.env.example` 为 `.env`，按需填写 eBay 或 Etsy API 凭据。没有凭据时，其他解析方式仍可使用。`.env` 只保存在本机，不要提交到 Git。
