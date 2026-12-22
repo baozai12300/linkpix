@@ -15,7 +15,7 @@
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](Dockerfile)
 [![GitHub Stars](https://img.shields.io/github/stars/baozai12300/linkpix?style=flat-square&logo=github&color=2563eb)](https://github.com/baozai12300/linkpix/stargazers)
 
-[在线体验站](https://linkpix.us.ci) · [工作界面](#工作界面) · [核心特性](#核心特性) · [支持平台](#支持平台) · [快速开始](#快速开始) · [Cloudflare / Docker 部署](#cloudflare-workers-免费部署) · [官方 API 配置](#官方-api-配置)
+[在线体验站](https://linkpix.us.ci) · [工作界面](#工作界面) · [核心特性](#核心特性) · [支持平台](#支持平台) · [快速开始](#快速开始) · [Cloudflare / Docker 部署](#cloudflare-workers-免费部署) · [官方 API 配置](#官方-api-配置) · [微信交流群](#微信交流群)
 
 </div>
 
@@ -130,6 +130,16 @@ ETSY_SHARED_SECRET=
 # 可选：自定义代理地址（Windows 本地默认自动继承系统代理）
 # HTTPS_PROXY=http://127.0.0.1:7890
 ```
+
+---
+
+## 微信交流群
+
+欢迎扫码加入 **AI 跨境电商独立站 / Shopify** 交流群，反馈使用问题、交流采集与独立站运营经验：
+
+<div align="center">
+  <img src="assets/wechat-group.jpg" alt="微信交流群二维码" width="260" />
+</div>
 
 ---
 

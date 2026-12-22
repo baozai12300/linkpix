@@ -15,7 +15,7 @@
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](Dockerfile)
 [![GitHub Stars](https://img.shields.io/github/stars/baozai12300/linkpix?style=flat-square&logo=github&color=2563eb)](https://github.com/baozai12300/linkpix/stargazers)
 
-[Live Demo](https://linkpix.us.ci) · [Workspace](#workspace) · [Features](#features) · [Supported Platforms](#supported-platforms) · [Quick Start](#quick-start) · [Cloudflare / Docker](#cloudflare-workers) · [Official APIs](#official-api-setup)
+[Live Demo](https://linkpix.us.ci) · [Workspace](#workspace) · [Features](#features) · [Supported Platforms](#supported-platforms) · [Quick Start](#quick-start) · [Cloudflare / Docker](#cloudflare-workers) · [Official APIs](#official-api-setup) · [Community](#community)
 
 </div>
 
@@ -104,6 +104,16 @@ EBAY_CLIENT_SECRET=
 ETSY_API_KEY=
 ETSY_SHARED_SECRET=
 ```
+
+---
+
+## Community
+
+Scan the QR code below to join our **AI E-Commerce & Shopify** WeChat community for feedback and discussion:
+
+<div align="center">
+  <img src="assets/wechat-group.jpg" alt="WeChat Community QR Code" width="260" />
+</div>
 
 ---
 
