@@ -1,6 +1,6 @@
-# 店铺产品图采集工具
+# LinkPix · 链图
 
-Shop Image Collector 是一个本地运行的商品图片采集工具。输入商品或店铺链接，可提取高清主图、SKU 规格图和详情图，并预览筛选、下载 ZIP 或导出 CSV。
+**LinkPix（链图）** 是一个支持本地与 Docker 部署的跨境电商商品图片采集工具。输入商品或店铺链接，即可自动提取高清主图、SKU 规格图和详情图，支持分辨率筛选、灯箱预览、一键打包 ZIP 下载及导出 CSV。
 
 ![工具界面 - Temu 采集示例](assets/shop-image-collector.jpg)
 

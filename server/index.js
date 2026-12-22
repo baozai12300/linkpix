@@ -174,7 +174,7 @@ app.post('/api/download-zip', async (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`\n🚀 店铺产品图采集工具已启动: http://localhost:${PORT}`);
+  console.log(`\n🚀 LinkPix · 链图 已启动: http://localhost:${PORT}`);
   console.log(
     `🧭 本地浏览器渲染引擎: ${
       isBrowserAvailable() ? `已就绪 (${findBrowserExecutable()})` : '未检测到 Chrome/Edge，将使用极速 HTTP 模式'

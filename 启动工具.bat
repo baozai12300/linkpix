@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title 店铺产品图采集工具 (Shop Image Collector)
+title LinkPix · 链图 (店铺产品图采集工具)
 cd /d "%~dp0"
 
 if not exist "node_modules" (
@@ -9,7 +9,7 @@ if not exist "node_modules" (
 )
 
 echo.
-echo 正在启动店铺产品图采集工具...
+echo 正在启动 LinkPix · 链图...
 echo 启动后将自动在浏览器打开 http://localhost:3456
 echo 关闭此窗口即可停止服务。
 echo.
