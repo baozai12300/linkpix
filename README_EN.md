@@ -22,9 +22,7 @@
 
 ## Screenshots
 
-![LinkPix - Temu Extraction](assets/shop-image-collector.jpg)
-
-![LinkPix - AliExpress Extraction](assets/shop-image-collector-aliexpress.jpg)
+![LinkPix Preview](assets/linkpix-preview.jpg)
 
 ---
 

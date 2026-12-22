@@ -22,9 +22,7 @@
 
 ## 效果截图
 
-![LinkPix 界面 - Temu 采集示例](assets/shop-image-collector.jpg)
-
-![LinkPix 界面 - 速卖通采集示例](assets/shop-image-collector-aliexpress.jpg)
+![LinkPix 界面预览](assets/linkpix-preview.jpg)
 
 ---
 
