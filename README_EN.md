@@ -8,11 +8,11 @@
 
 [简体中文](README.md) | English
 
-[![Version](https://img.shields.io/badge/Version-1.0.0-141416?style=flat-square)](https://github.com/baozai12300/shop-image-collector)
+[![Version](https://img.shields.io/badge/Version-1.0.0-141416?style=flat-square)](https://github.com/baozai12300/linkpix)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 [![Node](https://img.shields.io/badge/Node.js-%3E%3D18-339933?style=flat-square&logo=node.js&logoColor=white)](package.json)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](Dockerfile)
-[![GitHub Stars](https://img.shields.io/github/stars/baozai12300/shop-image-collector?style=flat-square&logo=github&color=2563eb)](https://github.com/baozai12300/shop-image-collector/stargazers)
+[![GitHub Stars](https://img.shields.io/github/stars/baozai12300/linkpix?style=flat-square&logo=github&color=2563eb)](https://github.com/baozai12300/linkpix/stargazers)
 
 [Screenshots](#screenshots) · [Features](#features) · [Supported Platforms](#supported-platforms) · [Quick Start](#quick-start) · [Docker](#docker) · [Official APIs](#official-api-setup)
 
@@ -54,8 +54,8 @@
 ## Quick Start
 
 ```bash
-git clone https://github.com/baozai12300/shop-image-collector.git
-cd shop-image-collector
+git clone https://github.com/baozai12300/linkpix.git
+cd linkpix
 npm install
 npm start
 ```

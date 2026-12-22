@@ -1,5 +1,5 @@
 {
-  "name": "shop-image-collector",
+  "name": "linkpix",
   "version": "1.0.0",
   "description": "LinkPix（链图）— 跨境电商与独立站店铺产品图采集工具（支持 Shopify、Amazon、AliExpress 速卖通、Temu、Etsy、eBay、BigCommerce、WooCommerce 及通用商品页）",
   "main": "server/index.js",

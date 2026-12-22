@@ -8,13 +8,13 @@
 
 简体中文 | [English](README_EN.md)
 
-[![Version](https://img.shields.io/badge/Version-1.0.0-141416?style=flat-square)](https://github.com/baozai12300/shop-image-collector)
+[![Version](https://img.shields.io/badge/Version-1.0.0-141416?style=flat-square)](https://github.com/baozai12300/linkpix)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 [![Node](https://img.shields.io/badge/Node.js-%3E%3D18-339933?style=flat-square&logo=node.js&logoColor=white)](package.json)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](Dockerfile)
-[![GitHub Stars](https://img.shields.io/github/stars/baozai12300/shop-image-collector?style=flat-square&logo=github&color=2563eb)](https://github.com/baozai12300/shop-image-collector/stargazers)
+[![GitHub Stars](https://img.shields.io/github/stars/baozai12300/linkpix?style=flat-square&logo=github&color=2563eb)](https://github.com/baozai12300/linkpix/stargazers)
 
-[效果截图](#效果截图) · [核心特性](#核心特性) · [支持平台](#支持平台) · [快速开始](#快速开始) · [Docker 部署](#docker-部署) · [官方 API 配置](#官方-api-配置) · [Star History](#star-history)
+[效果截图](#效果截图) · [核心特性](#核心特性) · [支持平台](#支持平台) · [快速开始](#快速开始) · [Docker 部署](#docker-部署) · [官方 API 配置](#官方-api-配置)
 
 </div>
 
@@ -62,8 +62,8 @@
 ### 本地运行
 
 ```bash
-git clone https://github.com/baozai12300/shop-image-collector.git
-cd shop-image-collector
+git clone https://github.com/baozai12300/linkpix.git
+cd linkpix
 npm install
 npm start
 ```
@@ -112,12 +112,6 @@ ETSY_SHARED_SECRET=
 ## 使用与合规说明
 
 请遵守目标网站的服务条款、访问限制及适用的版权与隐私法规。仅采集你有权访问和使用的商品素材；请勿将本工具用于绕过访问控制、破解验证或未经授权的大规模抓取。
-
----
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=baozai12300/shop-image-collector&type=Date)](https://star-history.com/#baozai12300/shop-image-collector&Date)
 
 ---
 
