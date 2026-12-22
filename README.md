@@ -1,70 +1,126 @@
-# <img src="public/logo.svg" alt="LinkPix" width="32" align="absmiddle" /> LinkPix · 链图
+<div align="center">
 
-**LinkPix（链图）** 是一个支持本地与 Docker 部署的跨境电商商品图片采集工具。输入商品或店铺链接，即可自动提取高清主图、SKU 规格图和详情图，支持分辨率筛选、灯箱预览、一键打包 ZIP 下载及导出 CSV。
+<img src="public/logo.svg" alt="LinkPix Logo" width="84" height="84" />
 
-![工具界面 - Temu 采集示例](assets/shop-image-collector.jpg)
+# LinkPix · 链图
 
-![工具界面 - 速卖通采集示例](assets/shop-image-collector-aliexpress.jpg)
+**输入商品或店铺链接，一键提取全平台高清主图、SKU 规格图与详情图，支持在线筛选、ZIP 打包与 CSV 导出。**
+
+简体中文 | [English](README_EN.md)
+
+[![Version](https://img.shields.io/badge/Version-1.0.0-141416?style=flat-square)](https://github.com/baozai12300/shop-image-collector)
+[![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
+[![Node](https://img.shields.io/badge/Node.js-%3E%3D18-339933?style=flat-square&logo=node.js&logoColor=white)](package.json)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](Dockerfile)
+[![GitHub Stars](https://img.shields.io/github/stars/baozai12300/shop-image-collector?style=flat-square&logo=github&color=2563eb)](https://github.com/baozai12300/shop-image-collector/stargazers)
+
+[效果截图](#效果截图) · [核心特性](#核心特性) · [支持平台](#支持平台) · [快速开始](#快速开始) · [Docker 部署](#docker-部署) · [官方 API 配置](#官方-api-配置) · [Star History](#star-history)
+
+</div>
+
+---
+
+## 效果截图
+
+![LinkPix 界面 - Temu 采集示例](assets/shop-image-collector.jpg)
+
+![LinkPix 界面 - 速卖通采集示例](assets/shop-image-collector-aliexpress.jpg)
+
+---
+
+## 核心特性
+
+- **多模式采集**：支持单链接采集、最多 20 条链接批量并发采集、Shopify 整店商品列表扫描，以及网页文件拖拽导入（`.html`）。
+- **高清原图自动还原**：自动去除各平台缩略图与压缩参数（如 AliExpress `_640x640.jpg_.webp`、Temu `?imageView2/...`、eBay `s-l1600.jpg`、Etsy `il_fullxfull`、Amazon 原图、Shopify 原图），并自动过滤 UI 图标、物流徽章与杂图。
+- **双引擎智能解析**：优先使用极速 HTTP / JSON / 官方 API 解析，遇到动态渲染页面自动切换本地 Chrome / Chromium 渲染引擎。
+- **可视化工作台**：内置防盗链图片代理、按分类（主图 / SKU / 详情图）和像素分辨率筛选、灯箱大图浏览、一键打包下载 ZIP、导出商品 CSV、本地采集历史管理（支持单条删除与清空）。
+
+---
 
 ## 支持平台
 
-- Shopify：商品页解析及店铺商品列表采集
-- AliExpress、Amazon：解析商品图片、变体图和详情图
-- BigCommerce、WooCommerce、Etsy、eBay
-- Shopline、Shoplazza、Wix、Squarespace、Magento 等公开商品页
+| 平台 | 采集方式 | 支持内容 | 是否需要配置 |
+| :--- | :--- | :--- | :--- |
+| **Shopify 独立站** | `.json` 极速接口 / HTML | 单品主图、SKU 变体图、详情图、**整店扫描** | 开箱即用 |
+| **Amazon 亚马逊** | HTML / 浏览器渲染 | `hiRes` 高清主图、颜色变体图、A+ 详情图 | 开箱即用 |
+| **AliExpress 速卖通** | 结构化数据 / 浏览器渲染 | 高清主图画廊、SKU 属性图、详情图 | 开箱即用 |
+| **Temu / 淘宝 / 1688** | 网页文件拖拽 / 源码导入 | 完整主图画廊、SKU 颜色图、详情图 | 开箱即用 |
+| **Etsy** | 官方 Open API v3 | 全部 `il_fullxfull` 无损原图、标题、价格 | 可选 `.env` 配置 |
+| **eBay** | 官方 Browse API | 主图 + 多规格变体组 `s-l1600.jpg` 高清原图 | 可选 `.env` 配置 |
+| **BigCommerce / WooCommerce / 其他独立站** | 通用智能解析 | Shopline、Shoplazza、Wix、Squarespace、Magento 等 | 开箱即用 |
 
-不同网站的页面结构、访问限制和服务条款可能变化，采集能力会因网站而异。
+> 不同网站的页面结构、访问限制和服务条款可能变化，实际采集能力会因目标站点而异。
 
-## 环境要求
+---
 
+## 快速开始
+
+### 环境要求
 - Node.js 18 或更高版本
-- 本地 Chrome 或 Edge 用于需要浏览器渲染的页面
+- 本机安装 Chrome 或 Edge（用于需要浏览器渲染的动态页面）
 
-## 安装与启动
+### 本地运行
 
 ```bash
+git clone https://github.com/baozai12300/shop-image-collector.git
+cd shop-image-collector
 npm install
 npm start
 ```
 
-然后打开 <http://localhost:3456>。Windows 用户也可以双击 `启动工具.bat`。
+启动后在浏览器打开：<http://localhost:3456>
 
-开发模式：
+- **Windows 用户**：安装完依赖后，以后直接双击根目录下的 `启动工具.bat` 即可一键启动并自动打开网页。
+- **开发模式**：`npm run dev`
+
+---
+
+## Docker 部署
+
+仓库内置了预装 Chromium 的 `Dockerfile`，可直接用于 VPS、Zeabur、Railway、Render 等平台一键部署：
 
 ```bash
-npm run dev
+docker build -t linkpix .
+docker run -d --name linkpix -p 3456:3456 --env-file .env linkpix
 ```
 
-## Docker / 云端部署
+在云平台部署时，直接在后台环境变量面板填入下方 API 凭据即可（无需上传 `.env` 文件）。
 
-项目内置了包含 Chromium 渲染引擎的 `Dockerfile`，可直接用于 VPS、Zeabur、Railway、Render 等平台一键部署：
+---
 
-```bash
-docker build -t shop-image-collector .
-docker run -d -p 3456:3456 --env-file .env shop-image-collector
+## 官方 API 配置
+
+复制 `.env.example` 为 `.env` 并按需填入免费申请的官方 API 凭据，即可解锁 **eBay** 和 **Etsy** 的纯服务端秒级直采（无需配置时，其余平台依然正常可用；`.env` 仅保存在本地或服务器环境变量中，**切勿提交到 Git**）：
+
+```env
+PORT=3456
+
+# eBay 官方 Browse API（免费申请：https://developer.ebay.com/）
+EBAY_CLIENT_ID=
+EBAY_CLIENT_SECRET=
+
+# Etsy 官方 Open API v3（免费申请：https://www.etsy.com/developers/）
+ETSY_API_KEY=
+ETSY_SHARED_SECRET=
+
+# 可选：自定义代理地址（Windows 本地默认自动继承系统代理）
+# HTTPS_PROXY=http://127.0.0.1:7890
 ```
 
-在云平台部署时，直接在后台环境变量中配置 `EBAY_CLIENT_ID`、`EBAY_CLIENT_SECRET`、`ETSY_API_KEY`、`ETSY_SHARED_SECRET` 即可（无需上传 `.env` 文件）。
+---
 
-## 可选配置
+## 使用与合规说明
 
-复制 `.env.example` 为 `.env`，按需填写 eBay 或 Etsy API 凭据。没有凭据时，其他解析方式仍可使用。`.env` 只保存在本机，不要提交到 Git。
+请遵守目标网站的服务条款、访问限制及适用的版权与隐私法规。仅采集你有权访问和使用的商品素材；请勿将本工具用于绕过访问控制、破解验证或未经授权的大规模抓取。
 
-- eBay Browse API：<https://developer.ebay.com/>
-- Etsy Open API：<https://www.etsy.com/developers/>
-- 可选代理：在 `.env` 中设置 `HTTPS_PROXY`
+---
 
-## 主要功能
+## Star History
 
-- 单链接采集、最多 20 条链接的批量采集、Shopify 店铺扫描
-- 智能、纯 HTTP 和浏览器渲染采集模式
-- 图片预览、分辨率筛选、灯箱浏览、ZIP 下载和 CSV 导出
-- 本地采集历史记录
+[![Star History Chart](https://api.star-history.com/svg?repos=baozai12300/shop-image-collector&type=Date)](https://star-history.com/#baozai12300/shop-image-collector&Date)
 
-## 使用说明
-
-请遵守目标网站的服务条款、访问限制及适用的版权和隐私规定。仅采集你有权访问和使用的内容；不要将本工具用于绕过访问控制或未经授权的批量抓取。
+---
 
 ## 许可证
 
-本项目采用 MIT License，详见 [LICENSE](LICENSE)。
+本项目采用 [MIT License](LICENSE) 开源许可。
