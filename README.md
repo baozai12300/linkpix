@@ -23,8 +23,6 @@
 
 > [!TIP]
 > **在线体验站（免部署，打开即用）**：👉 **[https://linkpix.us.ci](https://linkpix.us.ci)**
->
-> 部署在 Cloudflare 全球边缘网络，已配置好服务端采集与官方 API，直接输入商品链接即可体验高清图采集、筛选与 ZIP 打包下载。
 
 ## 工作界面
 

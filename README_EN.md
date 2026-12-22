@@ -23,8 +23,6 @@
 
 > [!TIP]
 > **Live Demo (No Setup Required)**: 👉 **[https://linkpix.us.ci](https://linkpix.us.ci)**
->
-> Hosted on Cloudflare's global edge network with server-side scraping & official APIs ready out of the box. Paste any product URL to try filtering and one-click ZIP downloads immediately.
 
 ## Workspace
 
