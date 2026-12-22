@@ -15,15 +15,20 @@
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](Dockerfile)
 [![GitHub Stars](https://img.shields.io/github/stars/baozai12300/linkpix?style=flat-square&logo=github&color=2563eb)](https://github.com/baozai12300/linkpix/stargazers)
 
-[在线免部署体验](https://linkpix.us.ci) · [效果截图](#效果截图) · [核心特性](#核心特性) · [支持平台](#支持平台) · [快速开始](#快速开始) · [Cloudflare / Docker 部署](#cloudflare-workers-免费部署) · [官方 API 配置](#官方-api-配置)
+[在线体验站](https://linkpix.us.ci) · [工作界面](#工作界面) · [核心特性](#核心特性) · [支持平台](#支持平台) · [快速开始](#快速开始) · [Cloudflare / Docker 部署](#cloudflare-workers-免费部署) · [官方 API 配置](#官方-api-配置)
 
 </div>
 
 ---
 
-## 效果截图
+> [!TIP]
+> **在线体验站（免部署，打开即用）**：👉 **[https://linkpix.us.ci](https://linkpix.us.ci)**
+>
+> 部署在 Cloudflare 全球边缘网络，已配置好服务端采集与官方 API，直接输入商品链接即可体验高清图采集、筛选与 ZIP 打包下载。
 
-![LinkPix 界面预览](assets/Linkpix.jpg)
+## 工作界面
+
+[![LinkPix 工作界面](assets/Linkpix.jpg)](https://linkpix.us.ci)
 
 ---
 

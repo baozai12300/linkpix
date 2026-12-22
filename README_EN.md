@@ -15,15 +15,20 @@
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](Dockerfile)
 [![GitHub Stars](https://img.shields.io/github/stars/baozai12300/linkpix?style=flat-square&logo=github&color=2563eb)](https://github.com/baozai12300/linkpix/stargazers)
 
-[Live Demo](https://linkpix.us.ci) · [Screenshots](#screenshots) · [Features](#features) · [Supported Platforms](#supported-platforms) · [Quick Start](#quick-start) · [Cloudflare / Docker](#cloudflare-workers) · [Official APIs](#official-api-setup)
+[Live Demo](https://linkpix.us.ci) · [Workspace](#workspace) · [Features](#features) · [Supported Platforms](#supported-platforms) · [Quick Start](#quick-start) · [Cloudflare / Docker](#cloudflare-workers) · [Official APIs](#official-api-setup)
 
 </div>
 
 ---
 
-## Screenshots
+> [!TIP]
+> **Live Demo (No Setup Required)**: 👉 **[https://linkpix.us.ci](https://linkpix.us.ci)**
+>
+> Hosted on Cloudflare's global edge network with server-side scraping & official APIs ready out of the box. Paste any product URL to try filtering and one-click ZIP downloads immediately.
 
-![LinkPix Preview](assets/Linkpix.jpg)
+## Workspace
+
+[![LinkPix Workspace](assets/Linkpix.jpg)](https://linkpix.us.ci)
 
 ---
 
