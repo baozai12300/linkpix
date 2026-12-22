@@ -450,14 +450,62 @@ body {
 }
 
 .platform-icon {
+  width: 36px;
+  height: 36px;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 50%;
-  transition: transform 0.15s ease;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
   cursor: default;
+  flex-shrink: 0;
+}
+
+.platform-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.platform-icon.badge-white {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  padding: 7px;
+}
+
+.platform-icon.badge-white.badge-ebay {
+  padding: 5px;
+}
+
+.platform-icon.badge-full {
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.platform-icon.badge-full img {
+  object-fit: cover;
+}
+
+.platform-icon.badge-bigcommerce {
+  background: #121118;
+  padding: 8px;
+}
+
+.platform-icon.badge-woocommerce {
+  background: #7f54b3;
+  padding: 6px;
+}
+
+.platform-icon.badge-etsy {
+  background: #f1641e;
+  padding: 8px;
 }
 
 .platform-icon:hover {
   transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
 }
 
 .more-platforms-btn {
@@ -1126,6 +1174,7 @@ body {
 
 .history-item {
   display: flex;
+  align-items: center;
   gap: 12px;
   padding: 10px;
   border: 1px solid var(--border-subtle);
@@ -1136,6 +1185,32 @@ body {
 
 .history-item:hover {
   background: var(--surface);
+}
+
+.history-delete-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.45;
+  transition: all 0.14s ease;
+}
+
+.history-item:hover .history-delete-btn {
+  opacity: 1;
+}
+
+.history-delete-btn:hover {
+  background: #fee2e2;
+  color: var(--danger);
+  opacity: 1;
 }
 
 .history-thumb {
@@ -1433,4 +1508,3 @@ body {
   .platform-support-grid { grid-template-columns: 1fr; }
   .workspace-toolbar { position: static; }
 }
-

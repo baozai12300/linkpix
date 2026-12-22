@@ -1109,7 +1109,7 @@
       return;
     }
     els.historyList.innerHTML = '';
-    state.history.forEach((item) => {
+    state.history.forEach((item, index) => {
       const div = document.createElement('div');
       div.className = 'history-item';
       div.innerHTML = `
@@ -1120,7 +1120,34 @@
         item.savedAt
       ).toLocaleString()}</div>
         </div>
+        <button class="history-delete-btn" type="button" title="删除此条记录" aria-label="删除此条记录">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
       `;
+
+      const thumb = div.querySelector('.history-thumb');
+      if (thumb && item.cover) {
+        thumb.addEventListener('error', () => {
+          if (!thumb.dataset.directTried) {
+            thumb.dataset.directTried = '1';
+            thumb.referrerPolicy = 'no-referrer';
+            thumb.src = item.cover;
+          }
+        });
+      }
+
+      div.querySelector('.history-delete-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.history.splice(index, 1);
+        try {
+          localStorage.setItem(HISTORY_KEY, JSON.stringify(state.history));
+        } catch {
+          // ignore
+        }
+        renderHistory();
+        toast('已删除该条采集记录');
+      });
+
       div.addEventListener('click', () => {
         if (item.data) {
           displayProduct(item.data);
@@ -1177,4 +1204,3 @@
   checkHealth();
   renderHistory();
 })();
-
