@@ -22,7 +22,7 @@
 
 ## 效果截图
 
-![LinkPix 界面预览](assets/linkpix-preview.jpg)
+![LinkPix 界面预览](assets/LinkPix.png)
 
 ---
 

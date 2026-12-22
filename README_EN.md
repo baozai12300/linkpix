@@ -22,7 +22,7 @@
 
 ## Screenshots
 
-![LinkPix Preview](assets/linkpix-preview.jpg)
+![LinkPix Preview](assets/LinkPix.png)
 
 ---
 
