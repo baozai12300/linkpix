@@ -1,10 +1,17 @@
-const fs = require('fs');
-const path = require('path');
+let fs = null;
+let path = null;
+try {
+  fs = require('fs');
+  path = require('path');
+} catch {
+  // Cloudflare Workers / non-fs runtime
+}
 
 function loadEnvFile() {
-  const envPath = path.join(__dirname, '..', '.env');
-  if (!fs.existsSync(envPath)) return;
+  if (!fs || !path || typeof __dirname === 'undefined') return;
   try {
+    const envPath = path.join(__dirname, '..', '.env');
+    if (!fs.existsSync(envPath)) return;
     const raw = fs.readFileSync(envPath, 'utf8');
     for (const line of raw.split(/\r?\n/)) {
       const trimmed = line.trim();
@@ -16,24 +23,25 @@ function loadEnvFile() {
       if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
         val = val.slice(1, -1);
       }
-      if (key && process.env[key] === undefined) {
+      if (key && typeof process !== 'undefined' && process.env && process.env[key] === undefined) {
         process.env[key] = val;
       }
     }
   } catch {
-    // ignore malformed .env
+    // ignore malformed .env or unsupported fs
   }
 }
 
 loadEnvFile();
 
-function getApiConfig() {
+function getApiConfig(overrideEnv) {
+  const src = overrideEnv || (typeof process !== 'undefined' && process.env ? process.env : {});
   return {
-    ebayClientId: (process.env.EBAY_CLIENT_ID || '').trim(),
-    ebayClientSecret: (process.env.EBAY_CLIENT_SECRET || '').trim(),
-    etsyApiKey: (process.env.ETSY_API_KEY || '').trim(),
-    etsySharedSecret: (process.env.ETSY_SHARED_SECRET || '').trim(),
-    scraperApiKey: (process.env.SCRAPER_API_KEY || '').trim(),
+    ebayClientId: String(src.EBAY_CLIENT_ID || src.ebayClientId || '').trim(),
+    ebayClientSecret: String(src.EBAY_CLIENT_SECRET || src.ebayClientSecret || '').trim(),
+    etsyApiKey: String(src.ETSY_API_KEY || src.etsyApiKey || '').trim(),
+    etsySharedSecret: String(src.ETSY_SHARED_SECRET || src.etsySharedSecret || '').trim(),
+    scraperApiKey: String(src.SCRAPER_API_KEY || src.scraperApiKey || '').trim(),
   };
 }
 

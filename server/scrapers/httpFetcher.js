@@ -1,5 +1,11 @@
-const { execFileSync } = require('child_process');
 const { isSafeHttpUrl } = require('./imageUtils');
+
+let execFileSync = null;
+try {
+  ({ execFileSync } = require('child_process'));
+} catch {
+  execFileSync = null;
+}
 
 let ProxyAgent = null;
 try {
@@ -12,7 +18,7 @@ const DEFAULT_USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 function detectWindowsSystemProxy() {
-  if (process.platform !== 'win32') return '';
+  if (typeof process === 'undefined' || process.platform !== 'win32' || !execFileSync) return '';
   try {
     const out = execFileSync(
       'reg',
@@ -41,8 +47,7 @@ function detectWindowsSystemProxy() {
 }
 
 let runtimeProxyUrl =
-  process.env.HTTPS_PROXY ||
-  process.env.HTTP_PROXY ||
+  (typeof process !== 'undefined' && process.env && (process.env.HTTPS_PROXY || process.env.HTTP_PROXY)) ||
   detectWindowsSystemProxy() ||
   '';
 let cachedDispatcher = null;
@@ -177,7 +182,7 @@ function inferImageReferer(imageUrl, explicitReferer) {
   }
 }
 
-async function fetchImageBuffer(imageUrl, explicitReferer) {
+async function fetchImageResponse(imageUrl, explicitReferer) {
   if (!isSafeHttpUrl(imageUrl)) {
     throw new Error('图片地址不合法');
   }
@@ -201,9 +206,22 @@ async function fetchImageBuffer(imageUrl, explicitReferer) {
   }
 
   const contentType = response.headers.get('content-type') || 'image/jpeg';
+  return { response, contentType };
+}
+
+async function fetchImageBytes(imageUrl, explicitReferer) {
+  const { response, contentType } = await fetchImageResponse(imageUrl, explicitReferer);
   const arrayBuffer = await response.arrayBuffer();
   return {
-    buffer: Buffer.from(arrayBuffer),
+    bytes: new Uint8Array(arrayBuffer),
+    contentType,
+  };
+}
+
+async function fetchImageBuffer(imageUrl, explicitReferer) {
+  const { bytes, contentType } = await fetchImageBytes(imageUrl, explicitReferer);
+  return {
+    buffer: Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength),
     contentType,
   };
 }
@@ -213,8 +231,11 @@ module.exports = {
   setProxyUrl,
   getProxyUrl,
   getDispatcher,
+  inferImageReferer,
   fetchHtml,
   fetchJson,
+  fetchImageResponse,
+  fetchImageBytes,
   fetchImageBuffer,
 };
 

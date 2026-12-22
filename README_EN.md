@@ -9,12 +9,13 @@
 [简体中文](README.md) | English
 
 [![Version](https://img.shields.io/badge/Version-1.0.0-141416?style=flat-square)](https://github.com/baozai12300/linkpix)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-linkpix.us.ci-0ea5e9?style=flat-square&logo=cloudflare&logoColor=white)](https://linkpix.us.ci)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 [![Node](https://img.shields.io/badge/Node.js-%3E%3D18-339933?style=flat-square&logo=node.js&logoColor=white)](package.json)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](Dockerfile)
 [![GitHub Stars](https://img.shields.io/github/stars/baozai12300/linkpix?style=flat-square&logo=github&color=2563eb)](https://github.com/baozai12300/linkpix/stargazers)
 
-[Screenshots](#screenshots) · [Features](#features) · [Supported Platforms](#supported-platforms) · [Quick Start](#quick-start) · [Docker](#docker) · [Official APIs](#official-api-setup)
+[Live Demo](https://linkpix.us.ci) · [Screenshots](#screenshots) · [Features](#features) · [Supported Platforms](#supported-platforms) · [Quick Start](#quick-start) · [Cloudflare / Docker](#cloudflare-workers) · [Official APIs](#official-api-setup)
 
 </div>
 
@@ -22,7 +23,7 @@
 
 ## Screenshots
 
-![LinkPix Preview](assets/LinkPix.png)
+![LinkPix Preview](assets/Linkpix.jpg)
 
 ---
 
@@ -59,6 +60,22 @@ npm start
 ```
 
 Open <http://localhost:3456> in your browser. On Windows, you can also double-click `启动工具.bat`.
+
+---
+
+## Cloudflare Workers
+
+LinkPix runs natively on **Cloudflare Workers + Static Assets + Browser Run** (free tier supported, no VPS required):
+
+```bash
+npm install
+npx cf auth login
+npx cf deploy
+
+# Optional: upload eBay / Etsy API secrets or bind your own custom domain
+npx cf deploy --secrets-file .env
+CLOUDFLARE_CUSTOM_DOMAIN=your-domain.com npx cf deploy
+```
 
 ---
 

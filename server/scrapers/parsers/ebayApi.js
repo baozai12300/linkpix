@@ -4,7 +4,15 @@ const { normalizeUrl, dedupeImages } = require('../imageUtils');
 const { formatPrice, stripHtml } = require('./jsonLdHelper');
 
 let cachedToken = null;
+let cachedTokenKey = '';
 let cachedTokenExpiresAt = 0;
+
+function toBase64(str) {
+  if (typeof Buffer !== 'undefined') {
+    return Buffer.from(str, 'utf8').toString('base64');
+  }
+  return btoa(str);
+}
 
 function extractEbayItemId(urlStr) {
   try {
@@ -37,20 +45,20 @@ function getMarketplaceId(urlStr) {
   return 'EBAY_US';
 }
 
-function isEbayApiConfigured() {
-  const { ebayClientId, ebayClientSecret } = getApiConfig();
+function isEbayApiConfigured(apiConfig) {
+  const { ebayClientId, ebayClientSecret } = getApiConfig(apiConfig);
   return Boolean(ebayClientId && ebayClientSecret);
 }
 
-async function getEbayAccessToken() {
-  if (cachedToken && Date.now() < cachedTokenExpiresAt) {
+async function getEbayAccessToken(apiConfig) {
+  const { ebayClientId, ebayClientSecret } = getApiConfig(apiConfig);
+  if (!ebayClientId || !ebayClientSecret) return null;
+
+  if (cachedToken && cachedTokenKey === ebayClientId && Date.now() < cachedTokenExpiresAt) {
     return cachedToken;
   }
 
-  const { ebayClientId, ebayClientSecret } = getApiConfig();
-  if (!ebayClientId || !ebayClientSecret) return null;
-
-  const basicAuth = Buffer.from(`${ebayClientId}:${ebayClientSecret}`).toString('base64');
+  const basicAuth = toBase64(`${ebayClientId}:${ebayClientSecret}`);
   const dispatcher = getDispatcher ? getDispatcher() : undefined;
 
   const res = await fetch('https://api.ebay.com/identity/v1/oauth2/token', {
@@ -71,6 +79,7 @@ async function getEbayAccessToken() {
 
   const data = await res.json();
   cachedToken = data.access_token;
+  cachedTokenKey = ebayClientId;
   cachedTokenExpiresAt = Date.now() + Math.max((Number(data.expires_in) || 7200) - 120, 60) * 1000;
   return cachedToken;
 }
@@ -91,13 +100,13 @@ function collectImagesFromItem(item, category = 'main', variantLabel = '') {
   return out;
 }
 
-async function tryEbayOfficialApi(urlStr) {
-  if (!isEbayApiConfigured()) return null;
+async function tryEbayOfficialApi(urlStr, apiConfig) {
+  if (!isEbayApiConfigured(apiConfig)) return null;
 
   const itemId = extractEbayItemId(urlStr);
   if (!itemId) return null;
 
-  const token = await getEbayAccessToken();
+  const token = await getEbayAccessToken(apiConfig);
   const marketplaceId = getMarketplaceId(urlStr);
   const dispatcher = getDispatcher ? getDispatcher() : undefined;
   const headers = {

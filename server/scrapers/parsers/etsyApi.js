@@ -13,19 +13,19 @@ function extractEtsyListingId(urlStr) {
   }
 }
 
-function buildEtsyApiKeyHeader() {
-  const { etsyApiKey, etsySharedSecret } = getApiConfig();
+function buildEtsyApiKeyHeader(apiConfig) {
+  const { etsyApiKey, etsySharedSecret } = getApiConfig(apiConfig);
   if (!etsyApiKey) return '';
   if (etsyApiKey.includes(':')) return etsyApiKey;
   return etsySharedSecret ? `${etsyApiKey}:${etsySharedSecret}` : etsyApiKey;
 }
 
-function isEtsyApiConfigured() {
-  return Boolean(buildEtsyApiKeyHeader());
+function isEtsyApiConfigured(apiConfig) {
+  return Boolean(buildEtsyApiKeyHeader(apiConfig));
 }
 
-async function tryEtsyOfficialApi(urlStr) {
-  const apiKeyHeader = buildEtsyApiKeyHeader();
+async function tryEtsyOfficialApi(urlStr, apiConfig) {
+  const apiKeyHeader = buildEtsyApiKeyHeader(apiConfig);
   if (!apiKeyHeader) return null;
 
   const listingId = extractEtsyListingId(urlStr);

@@ -1,4 +1,12 @@
-const net = require('net');
+function isIPv4(host) {
+  const m = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (!m) return false;
+  return m.slice(1).every((part) => Number(part) >= 0 && Number(part) <= 255);
+}
+
+function isIPv6(host) {
+  return host.includes(':') && /^[0-9a-f:.]+$/i.test(host);
+}
 
 const JUNK_PATTERNS = [
   /sprite/i,
@@ -39,7 +47,7 @@ function isPrivateOrLocalHostname(hostname) {
     return true;
   }
 
-  if (net.isIPv4(host)) {
+  if (isIPv4(host)) {
     const parts = host.split('.').map(Number);
     if (parts[0] === 10) return true;
     if (parts[0] === 127) return true;
@@ -49,7 +57,7 @@ function isPrivateOrLocalHostname(hostname) {
     if (parts[0] === 0) return true;
   }
 
-  if (net.isIPv6(host)) {
+  if (isIPv6(host)) {
     if (host.startsWith('fc') || host.startsWith('fd') || host.startsWith('fe80')) {
       return true;
     }

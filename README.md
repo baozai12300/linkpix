@@ -9,12 +9,13 @@
 简体中文 | [English](README_EN.md)
 
 [![Version](https://img.shields.io/badge/Version-1.0.0-141416?style=flat-square)](https://github.com/baozai12300/linkpix)
+[![Online Demo](https://img.shields.io/badge/Online%20Demo-linkpix.us.ci-0ea5e9?style=flat-square&logo=cloudflare&logoColor=white)](https://linkpix.us.ci)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 [![Node](https://img.shields.io/badge/Node.js-%3E%3D18-339933?style=flat-square&logo=node.js&logoColor=white)](package.json)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)](Dockerfile)
 [![GitHub Stars](https://img.shields.io/github/stars/baozai12300/linkpix?style=flat-square&logo=github&color=2563eb)](https://github.com/baozai12300/linkpix/stargazers)
 
-[效果截图](#效果截图) · [核心特性](#核心特性) · [支持平台](#支持平台) · [快速开始](#快速开始) · [Docker 部署](#docker-部署) · [官方 API 配置](#官方-api-配置)
+[在线免部署体验](https://linkpix.us.ci) · [效果截图](#效果截图) · [核心特性](#核心特性) · [支持平台](#支持平台) · [快速开始](#快速开始) · [Cloudflare / Docker 部署](#cloudflare-workers-免费部署) · [官方 API 配置](#官方-api-配置)
 
 </div>
 
@@ -22,7 +23,7 @@
 
 ## 效果截图
 
-![LinkPix 界面预览](assets/LinkPix.png)
+![LinkPix 界面预览](assets/Linkpix.jpg)
 
 ---
 
@@ -70,6 +71,28 @@ npm start
 
 - **Windows 用户**：安装完依赖后，以后直接双击根目录下的 `启动工具.bat` 即可一键启动并自动打开网页。
 - **开发模式**：`npm run dev`
+
+---
+
+## Cloudflare Workers 免费部署
+
+本项目已原生适配 **Cloudflare Workers + Static Assets + Browser Run**，无需购买服务器即可免费部署到全球边缘网络：
+
+```bash
+npm install
+npx cf auth login
+npx cf deploy
+```
+
+如需一并上传 eBay / Etsy 官方 API 密钥，或在部署时绑定你的 Cloudflare 自定义域名：
+
+```bash
+# 上传本地 .env 中的 API 密钥为加密 Secrets
+npx cf deploy --secrets-file .env
+
+# 可选：部署时同时绑定已在 Cloudflare 托管的自定义域名
+CLOUDFLARE_CUSTOM_DOMAIN=your-domain.com npx cf deploy
+```
 
 ---
 
