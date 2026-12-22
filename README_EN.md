@@ -112,7 +112,7 @@ ETSY_SHARED_SECRET=
 Scan the QR code below to join our **AI E-Commerce & Shopify** WeChat community for feedback and discussion:
 
 <div align="center">
-  <img src="assets/wechat-group.jpg" alt="WeChat Community QR Code" width="260" />
+  <img src="assets/wechat-qr.jpg" alt="WeChat Community QR Code" width="260" />
 </div>
 
 ---

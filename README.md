@@ -138,7 +138,7 @@ ETSY_SHARED_SECRET=
 欢迎扫码加入 **AI 跨境电商独立站 / Shopify** 交流群，反馈使用问题、交流采集与独立站运营经验：
 
 <div align="center">
-  <img src="assets/wechat-group.jpg" alt="微信交流群二维码" width="260" />
+  <img src="assets/wechat-qr.jpg" alt="微信交流群二维码" width="260" />
 </div>
 
 ---
